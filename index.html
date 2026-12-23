@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harry Potter — A saga completa</title>
+  <meta name="description" content="Estudo de parallax: uma travessia pelos sete anos de Harry Potter em Hogwarts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navegação fixa (fora do ScrollSmoother para continuar fixa) -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#topo" data-goto="#topo">Harry Potter</a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#saga" data-goto="#saga">A saga</a>
+      <a href="#hogwarts" data-goto="#hogwarts">Hogwarts</a>
+      <a href="#sete-anos" data-goto="#sete-anos">Os sete anos</a>
+      <a href="#reliquias" data-goto="#reliquias">Objetos</a>
+      <a href="#segredos" data-goto="#segredos">Segredos</a>
+    </nav>
+  </header>
+
+  <!-- Trilha sonora: começa desligada, o visitante escolhe ligar -->
+  <button class="som" id="som" type="button" aria-pressed="false" aria-label="Ligar a trilha sonora">
+    <span class="som__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="som__label">Trilha</span>
+  </button>
+
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <main>
+
+        <!-- 01 · HERO — O PORTAL -->
+        <section class="screen hero" id="topo" aria-label="Harry Potter, a saga completa">
+          <div class="hero__stage">
+            <div class="hero__bg"><img src="assets/img/hogwarts-lago.webp" alt="Hogwarts iluminado sobre o lago, à noite, sob a lua cheia"></div>
+            <div class="hero__vignette"></div>
+
+            <svg class="hero__arch" viewBox="0 0 1512 982" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <path fill="#090F16" fill-rule="evenodd" d="M-2000 -2000H3512V3000H-2000Z M396 982 L396 470 C396 280 560 150 756 96 C952 150 1116 280 1116 470 L1116 982 Z"/>
+              <path class="hero__arch-line" d="M412 982 L412 470 C412 292 570 168 756 114 C942 168 1100 292 1100 470 L1100 982" fill="none" stroke="#E6C895" stroke-opacity=".7" stroke-width="1"/>
+              <path d="M756 46 L768 64 L756 82 L744 64 Z" fill="#090F16" stroke="#E6C895" stroke-width="1"/>
+            </svg>
+
+            <p class="hero__side hero__side--l">Sete anos · Sete livros · Uma escola de magia</p>
+            <p class="hero__side hero__side--r">1997 — 2007</p>
+
+            <div class="hero__shade"></div>
+            <div class="hero__copy">
+              <h1 class="hero__title">Harry Potter</h1>
+              <p class="hero__sub">A saga completa</p>
+              <a class="btn" href="#saga" data-goto="#saga"><span>Atravessar o portal</span><i aria-hidden="true">→</i></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 · PRÓLOGO -->
+        <section class="screen prologo" id="saga">
+          <div class="stars" data-speed="0.3" aria-hidden="true"></div>
+          <div class="prologo__copy">
+            <svg class="bolt" viewBox="0 0 48 100" aria-hidden="true"><path d="M30 2 L8 50 L24 50 L6 98 L44 40 L27 40 L42 2 Z" fill="none" stroke="#E6C895" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            <p class="label">Capítulo 0 · O menino que sobreviveu</p>
+            <p class="prologo__text">Em uma noite de 1981, um bebê sobreviveu ao único feitiço que ninguém sobrevive. Ficou com uma cicatriz em forma de raio e um nome que o mundo bruxo nunca esqueceria.</p>
+            <p class="prologo__hook">Onze anos depois, uma carta chegou.</p>
+          </div>
+        </section>
+
+        <!-- 03 · A CARTA — fixa enquanto o envelope se abre -->
+        <section class="screen carta">
+          <div class="carta__bg"><img src="assets/img/carta.webp" alt=""></div>
+          <div class="carta__shade"></div>
+          <img class="owl" src="assets/svg/coruja.svg" alt="" aria-hidden="true">
+
+          <div class="carta__copy">
+            <p class="label">Capítulo I · 1991</p>
+            <h2 class="title split">Uma carta<br>muda tudo.</h2>
+            <p class="body">Na véspera dos onze anos, Harry descobre que é bruxo. As cartas chegam pela lareira, pela janela, por baixo da porta, até que Hagrid aparece com a verdade sobre seus pais.</p>
+          </div>
+
+          <div class="envelope" aria-label="A carta de Hogwarts">
+            <div class="envelope__back"></div>
+            <article class="letter">
+              <p class="letter__crest" aria-hidden="true"><img src="assets/img/brasao-grifinoria.webp" alt=""><img src="assets/img/brasao-sonserina.webp" alt=""><img src="assets/img/brasao-corvinal.webp" alt=""><img src="assets/img/brasao-lufalufa.webp" alt=""></p>
+              <p class="letter__school">Escola de Magia e Bruxaria<br>de Hogwarts</p>
+              <span class="letter__rule" aria-hidden="true"></span>
+              <p class="letter__to">Caro Sr. Potter,</p>
+              <p class="letter__body">Temos a alegria de comunicar que há uma vaga à sua espera na Escola de Magia e Bruxaria de Hogwarts. Segue anexa a lista de livros e materiais. O ano letivo começa em 1º de setembro.</p>
+              <p class="letter__body">Aguardamos sua coruja até 31 de julho.</p>
+              <p class="letter__sign">Minerva McGonagall<small>Vice-diretora</small></p>
+            </article>
+            <div class="envelope__pocket">
+              <p class="envelope__address">Sr. H. Potter<br>O armário sob a escada<br>Rua dos Alfeneiros, 4<br>Little Whinging · Surrey</p>
+            </div>
+            <div class="envelope__flap"><span class="seal"><img class="seal__half seal__half--l" src="assets/img/selo.webp" alt=""><img class="seal__half seal__half--r" src="assets/img/selo.webp" alt=""></span></div>
+          </div>
+        </section>
+
+        <!-- 04 · PLATAFORMA 9¾ — o trem vem na nossa direção -->
+        <section class="screen plataforma">
+          <div class="trem"><img src="assets/img/trem-frente.webp" alt="Locomotiva a vapor vermelha chegando de frente na plataforma de uma estação antiga, envolta em vapor"></div>
+          <div class="trem__lamp" aria-hidden="true"></div>
+          <div class="steam steam--a" aria-hidden="true"></div>
+          <div class="steam steam--b" aria-hidden="true"></div>
+          <div class="plataforma__shade"></div>
+          <span class="plataforma__numeral" aria-hidden="true">9¾</span>
+          <div class="plataforma__copy">
+            <p class="label">Capítulo II · King's Cross</p>
+            <h2 class="title split">Plataforma 9¾</h2>
+            <p class="body">Entre as plataformas nove e dez, uma parede de tijolos se abre. Todo 1º de setembro, às onze horas, o Expresso de Hogwarts parte rumo ao norte.</p>
+          </div>
+          <div class="steam-out" aria-hidden="true"></div>
+        </section>
+
+        <!-- 05 · O SALÃO PRINCIPAL — com as velas flutuando -->
+        <section class="screen hogwarts" id="hogwarts">
+          <div class="hogwarts__bg"><img data-speed="auto" src="assets/img/salao.webp" alt="Salão Principal com longas mesas e centenas de velas flutuando sob um teto escuro"></div>
+          <div class="candles" aria-hidden="true"></div>
+          <div class="hogwarts__shade"></div>
+          <div class="hogwarts__fog" aria-hidden="true"></div>
+          <div class="hogwarts__copy">
+            <div>
+              <p class="label">Capítulo III · O castelo</p>
+              <h2 class="title split">Por dentro de Hogwarts</h2>
+            </div>
+            <p class="body">Escadas que mudam de lugar, retratos que conversam e um teto encantado que imita o céu. No Salão Principal, sob centenas de velas, o Chapéu Seletor decide a casa de cada aluno.</p>
+          </div>
+        </section>
+
+        <!-- 06 · AS QUATRO CASAS — rolagem horizontal -->
+        <section class="screen casas" aria-label="As quatro casas de Hogwarts">
+          <div class="casas__track">
+            <article class="casa" style="--dark:#2A0B0E;--accent:#A3302F;--metal:#E6C895">
+              <div class="casa__bg"></div>
+              <div class="casa__crest" style="--src:url(../assets/img/brasao-grifinoria.webp)"><img class="casa__brasao" src="assets/img/brasao-grifinoria.webp" alt="Brasão da Grifinória: um leão"><span class="casa__shine" aria-hidden="true"></span></div>
+              <div class="casa__copy">
+                <p class="label">Casa 01 / 04</p>
+                <h3 class="casa__name">Grifinória</h3>
+                <p class="casa__lema">Para os corajosos de coração.</p>
+                <p class="body">A casa de Harry, Rony e Hermione valoriza a coragem acima de tudo: enfrentar o perigo, defender os outros e fazer o certo mesmo quando dá medo.</p>
+                <dl class="casa__facts">
+                  <div><dt>Fundador</dt><dd>Godric Gryffindor</dd></div>
+                  <div><dt>Animal</dt><dd>Leão</dd></div>
+                  <div><dt>Cores</dt><dd>Escarlate e dourado</dd></div>
+                  <div><dt>Elemento</dt><dd>Fogo</dd></div>
+                  <div><dt>Fantasma</dt><dd>Nick Quase Sem Cabeça</dd></div>
+                  <div><dt>Diretor(a)</dt><dd>Minerva McGonagall</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="casa" style="--dark:#0A2118;--accent:#2E6B47;--metal:#C9CED3">
+              <div class="casa__bg"></div>
+              <div class="casa__crest" style="--src:url(../assets/img/brasao-sonserina.webp)"><img class="casa__brasao" src="assets/img/brasao-sonserina.webp" alt="Brasão da Sonserina: uma serpente"><span class="casa__shine" aria-hidden="true"></span></div>
+              <div class="casa__copy">
+                <p class="label">Casa 02 / 04</p>
+                <h3 class="casa__name">Sonserina</h3>
+                <p class="casa__lema">Para quem sabe o que quer.</p>
+                <p class="body">Ambiciosa e astuta, a casa de Draco Malfoy forma bruxos determinados a chegar longe. Seu salão comunal fica sob o lago, banhado de luz verde.</p>
+                <dl class="casa__facts">
+                  <div><dt>Fundador</dt><dd>Salazar Slytherin</dd></div>
+                  <div><dt>Animal</dt><dd>Serpente</dd></div>
+                  <div><dt>Cores</dt><dd>Verde e prata</dd></div>
+                  <div><dt>Elemento</dt><dd>Água</dd></div>
+                  <div><dt>Fantasma</dt><dd>Barão Sangrento</dd></div>
+                  <div><dt>Diretor(a)</dt><dd>Severo Snape</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="casa" style="--dark:#0B1630;--accent:#3A5A9C;--metal:#C99A6B">
+              <div class="casa__bg"></div>
+              <div class="casa__crest" style="--src:url(../assets/img/brasao-corvinal.webp)"><img class="casa__brasao" src="assets/img/brasao-corvinal.webp" alt="Brasão da Corvinal: uma águia"><span class="casa__shine" aria-hidden="true"></span></div>
+              <div class="casa__copy">
+                <p class="label">Casa 03 / 04</p>
+                <h3 class="casa__name">Corvinal</h3>
+                <p class="casa__lema">Para as mentes mais afiadas.</p>
+                <p class="body">Na torre de Corvinal, a porta só abre para quem responde a um enigma. A casa de Luna Lovegood valoriza a inteligência, a criatividade e a curiosidade.</p>
+                <dl class="casa__facts">
+                  <div><dt>Fundadora</dt><dd>Rowena Ravenclaw</dd></div>
+                  <div><dt>Animal</dt><dd>Águia</dd></div>
+                  <div><dt>Cores</dt><dd>Azul e bronze</dd></div>
+                  <div><dt>Elemento</dt><dd>Ar</dd></div>
+                  <div><dt>Fantasma</dt><dd>Dama Cinzenta</dd></div>
+                  <div><dt>Diretor(a)</dt><dd>Filius Flitwick</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="casa" style="--dark:#241C06;--accent:#C9A227;--metal:#E3C25A">
+              <div class="casa__bg"></div>
+              <div class="casa__crest" style="--src:url(../assets/img/brasao-lufalufa.webp)"><img class="casa__brasao" src="assets/img/brasao-lufalufa.webp" alt="Brasão da Lufa-Lufa: um texugo"><span class="casa__shine" aria-hidden="true"></span></div>
+              <div class="casa__copy">
+                <p class="label">Casa 04 / 04</p>
+                <h3 class="casa__name">Lufa-Lufa</h3>
+                <p class="casa__lema">Para os leais e justos.</p>
+                <p class="body">A casa de Cedrico Diggory acolhe quem trabalha duro, tem paciência e não abandona os amigos. A mais subestimada, e talvez a mais leal.</p>
+                <dl class="casa__facts">
+                  <div><dt>Fundadora</dt><dd>Helga Hufflepuff</dd></div>
+                  <div><dt>Animal</dt><dd>Texugo</dd></div>
+                  <div><dt>Cores</dt><dd>Amarelo e preto</dd></div>
+                  <div><dt>Elemento</dt><dd>Terra</dd></div>
+                  <div><dt>Fantasma</dt><dd>Frei Gorducho</dd></div>
+                  <div><dt>Diretor(a)</dt><dd>Pomona Sprout</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="casas__progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="casas__hint" aria-hidden="true">Role para o lado →</p>
+        </section>
+
+        <!-- 07 · O TRIO -->
+        <section class="screen trio">
+          <div class="trio__window"><img data-speed="auto" src="assets/img/trio.webp" alt="Três jovens bruxos de capa caminhando por um corredor de pedra do castelo"></div>
+          <div class="trio__copy">
+            <p class="label label--ink">Capítulo IV · A amizade</p>
+            <h2 class="title title--ink split">Harry, Rony<br>e Hermione</h2>
+            <p class="body body--ink">Um menino marcado, o amigo mais leal que alguém poderia ter e a bruxa mais brilhante da sua idade. Juntos, enfrentam um trasgo, um basilisco, dementadores, dragões e, no fim, o próprio Voldemort.</p>
+          </div>
+        </section>
+
+        <!-- 08 · OS SETE ANOS — esquerda parada, livros sobem à direita -->
+        <section class="screen sete" id="sete-anos">
+          <div class="sete__left">
+            <p class="label">Os sete anos · 1997 — 2007</p>
+            <h2 class="title split">Sete anos,<br>sete livros.</h2>
+            <p class="body body--muted">Um volume para cada ano em Hogwarts, e oito filmes entre 2001 e 2011. A história cresce junto com Harry: começa como um conto de descoberta e termina como uma guerra.</p>
+            <span class="sete__numeral" aria-hidden="true">I</span>
+          </div>
+          <div class="sete__viewport">
+            <ol class="livros">
+              <li data-n="I"><span class="livro__n">I</span><div><h3>A Pedra Filosofal</h3><p>Harry descobre quem é, chega a Hogwarts e impede que a Pedra caia nas mãos de Voldemort.</p><small>Livro 1997 · Filme 2001</small></div></li>
+              <li data-n="II"><span class="livro__n">II</span><div><h3>A Câmara Secreta</h3><p>Uma voz nas paredes, alunos petrificados e um diário que guarda memórias perigosas.</p><small>Livro 1998 · Filme 2002</small></div></li>
+              <li data-n="III"><span class="livro__n">III</span><div><h3>O Prisioneiro de Azkaban</h3><p>Um fugitivo, dementadores no castelo, um vira-tempo e a verdade sobre Sirius Black.</p><small>Livro 1999 · Filme 2004</small></div></li>
+              <li data-n="IV"><span class="livro__n">IV</span><div><h3>O Cálice de Fogo</h3><p>O Torneio Tribruxo leva Harry a dragões, sereianos e a um cemitério onde Voldemort retorna.</p><small>Livro 2000 · Filme 2005</small></div></li>
+              <li data-n="V"><span class="livro__n">V</span><div><h3>A Ordem da Fênix</h3><p>Ninguém acredita em Harry. A resistência começa em segredo, na Armada de Dumbledore.</p><small>Livro 2003 · Filme 2007</small></div></li>
+              <li data-n="VI"><span class="livro__n">VI</span><div><h3>O Enigma do Príncipe</h3><p>Memórias revelam as Horcruxes, e uma noite na Torre de Astronomia muda tudo.</p><small>Livro 2005 · Filme 2009</small></div></li>
+              <li data-n="VII"><span class="livro__n">VII</span><div><h3>As Relíquias da Morte</h3><p>A caçada às Horcruxes leva o trio de volta a Hogwarts para a batalha final, contada em dois filmes.</p><small>Livro 2007 · Filmes 2010 e 2011</small></div></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 09 · OBJETOS — um para cada ano, empilhados -->
+        <section class="screen objetos" id="reliquias">
+          <div class="objetos__left">
+            <p class="label">Capítulo V · Um objeto para cada ano</p>
+            <h2 class="title split">Magia que<br>se guarda</h2>
+            <p class="body body--muted">Em cada livro, um objeto muda o destino de Harry. Juntos, contam a saga inteira, da Pedra às Relíquias.</p>
+            <p class="objetos__count"><span class="objetos__now">01</span> / 07</p>
+          </div>
+          <div class="objetos__stack">
+            <figure class="obj"><img src="assets/img/pedra.webp" alt="Pedra vermelha translúcida sobre um tecido de veludo"><figcaption><span>Livro I</span><h3>A Pedra Filosofal</h3><p>Criada por Nicolau Flamel, produz o Elixir da Vida. Voldemort a quer para voltar a ter um corpo.</p></figcaption></figure>
+            <figure class="obj"><img src="assets/img/diario.webp" alt="Diário de couro preto aberto, furado e vertendo tinta, ao lado de uma presa branca"><figcaption><span>Livro II</span><h3>O Diário de Tom Riddle</h3><p>Guarda a memória de um jovem Voldemort e abre a Câmara Secreta. Harry o destrói com uma presa de basilisco.</p></figcaption></figure>
+            <figure class="obj"><img src="assets/img/vira-tempo.webp" alt="Pequena ampulheta dourada dentro de anéis giratórios, presa a uma corrente"><figcaption><span>Livro III</span><h3>O Vira-Tempo</h3><p>Hermione o usa para assistir a mais aulas. Numa noite, salva Sirius e Bicuço voltando três horas no tempo.</p></figcaption></figure>
+            <figure class="obj"><img src="assets/img/calice.webp" alt="Cálice de madeira com chamas azuladas num salão de pedra"><figcaption><span>Livro IV</span><h3>O Cálice de Fogo</h3><p>Escolhe os campeões do Torneio Tribruxo e, para espanto de todos, lança um quarto nome: Harry Potter.</p></figcaption></figure>
+            <figure class="obj"><img src="assets/img/profecia.webp" alt="Esfera de vidro com fumaça prateada numa prateleira entre fileiras de esferas"><figcaption><span>Livro V</span><h3>A Profecia</h3><p>Guardada no Departamento de Mistérios, liga para sempre o destino de Harry ao de Voldemort.</p></figcaption></figure>
+            <figure class="obj"><img src="assets/img/medalhao.webp" alt="Medalhão de ouro com uma serpente de pedras verdes sobre uma rocha úmida"><figcaption><span>Livro VI</span><h3>O Medalhão de Slytherin</h3><p>Uma das Horcruxes, pedaços da alma de Voldemort escondidos em objetos. Destruir todas é o único caminho.</p></figcaption></figure>
+            <figure class="obj"><img src="assets/img/reliquias.webp" alt="Varinha antiga, uma pedra escura e uma capa prateada sobre uma mesa à luz de velas"><figcaption><span>Livro VII</span><h3>As Relíquias da Morte</h3><p>A Varinha das Varinhas, a Pedra da Ressurreição e a Capa da Invisibilidade. Quem une as três, dizem, vence a morte.</p></figcaption></figure>
+          </div>
+        </section>
+
+        <!-- 10 · SEGREDOS — as imagens passam enquanto a lista avança -->
+        <section class="screen segredos" id="segredos">
+          <div class="segredos__media">
+            <img src="assets/img/camara.webp" alt="Câmara de pedra subterrânea com colunas de serpentes e uma enorme face esculpida">
+            <img src="assets/img/sala-precisa.webp" alt="Sala imensa cheia de pilhas de objetos esquecidos sob feixes de luz dourada">
+            <img src="assets/img/mapa.webp" alt="Mapa antigo em pergaminho com corredores e pegadas">
+            <img src="assets/img/alcapao.webp" alt="Câmara de pedra escura com um alçapão de madeira no chão">
+            <img src="assets/img/espelho.webp" alt="Espelho alto de moldura dourada numa câmara escura">
+          </div>
+          <div class="segredos__shade"></div>
+          <div class="segredos__copy">
+            <p class="label">Capítulo VI · O que o castelo esconde</p>
+            <h2 class="title split">Segredos<br>do castelo</h2>
+          </div>
+          <ol class="segredos__list">
+            <li><span>01</span><div><h3>A Câmara Secreta</h3><p>Sob o banheiro da Murta Que Geme, o covil do basilisco esperou mil anos pelo herdeiro de Slytherin.</p></div></li>
+            <li><span>02</span><div><h3>A Sala Precisa</h3><p>No sétimo andar, aparece só para quem precisa. Abrigou a Armada de Dumbledore e montanhas de objetos perdidos.</p></div></li>
+            <li><span>03</span><div><h3>O Mapa do Maroto</h3><p>“Juro solenemente não fazer nada de bom.” Mostra cada pessoa que anda pelo castelo, onde quer que esteja.</p></div></li>
+            <li><span>04</span><div><h3>O alçapão</h3><p>No terceiro andar, guardado por Fofo, o cão de três cabeças. Embaixo, as provas que protegem a Pedra.</p></div></li>
+            <li><span>05</span><div><h3>O Espelho de Ojesed</h3><p>Mostra o desejo mais profundo de quem o encara. Para Harry, a família que ele nunca conheceu.</p></div></li>
+          </ol>
+        </section>
+
+        <!-- 11 · A BATALHA — feitiços cruzam o céu -->
+        <section class="screen batalha">
+          <div class="batalha__bg"><img src="assets/img/batalha-sem-escudo.webp" alt="Hogwarts em chamas à noite, sob uma cúpula de proteção atingida por feitiços"></div>
+          <canvas class="spells" aria-hidden="true"></canvas>
+          <div class="batalha__shade"></div>
+          <div class="batalha__copy">
+            <p class="label">Capítulo VII · 2 de maio de 1998</p>
+            <h2 class="title title--xl split">A Batalha de Hogwarts</h2>
+            <p class="body">Alunos, professores e a Ordem da Fênix erguem um escudo sobre o castelo. Feitiços cruzam o céu até o último duelo, entre Harry e Voldemort.</p>
+          </div>
+        </section>
+
+        <!-- 12 · FECHAMENTO — MALFEITO FEITO -->
+        <section class="screen fim">
+          <div class="fim__map"><img src="assets/img/mapa.webp" alt="Mapa antigo em pergaminho com corredores, escadas e pegadas desenhadas a tinta"></div>
+          <div class="fim__vignette"></div>
+          <div class="footprints" aria-hidden="true"></div>
+          <div class="fim__glow"></div>
+          <div class="fim__copy">
+            <h2 class="fim__title split">Malfeito feito.</h2>
+            <p class="fim__sub">Fim da travessia. O mapa se fecha, mas a magia continua em quem lê.</p>
+            <a class="btn btn--ink" href="#topo" data-goto="#topo"><span>Voltar ao início</span><i aria-hidden="true">→</i></a>
+          </div>
+          <footer class="footer">
+            <span class="footer__brand">Harry Potter</span>
+            <span class="footer__note">Estudo de parallax · Projeto de fã, sem vínculo oficial</span>
+          </footer>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

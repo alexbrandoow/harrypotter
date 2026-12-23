@@ -1,0 +1,27 @@
+<svg width="520" height="520" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="V2 / Bras&#195;&#163;o / Corvinal">
+<g id="shield">
+<path id="Vector" d="M78 48.75C199.333 31.4167 320.667 31.4167 442 48.75V234C442 354.25 364 429 260 487.5C156 429 78 354.25 78 234V48.75Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A6B"/>
+</g>
+<g id="eagle">
+<g id="left-wing">
+<path id="Vector_2" d="M227.5 224.25C188.5 208 152.75 165.75 117 113.75V201.5C119.167 216.667 128.917 231.833 146.25 247L133.25 195L156 273C162.5 281.667 171.167 288.167 182 292.5L165.75 237.25L191.75 312C200.417 318.5 211.25 320.667 224.25 318.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A6B"/>
+<path id="Vector_3" d="M136.5 159.25C159.25 195 185.25 221 211.25 234M152.75 208L198.25 269.75M185.25 263.25L214.5 295.75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A6B"/>
+</g>
+<g id="right-wing">
+<path id="Vector_4" d="M292.5 224.25C331.5 208 367.25 165.75 403 113.75V201.5C400.833 216.667 391.083 231.833 373.75 247L386.75 195L364 273C357.5 281.667 348.833 288.167 338 292.5L354.25 237.25L328.25 312C319.583 318.5 308.75 320.667 295.75 318.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A6B"/>
+<path id="Vector_5" d="M383.5 159.25C360.75 195 334.75 221 308.75 234M367.25 208L321.75 269.75M334.75 263.25L305.5 295.75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A6B"/>
+</g>
+<g id="tail">
+<path id="Vector_6" d="M243.75 341.25L224.25 403L250.25 393.25L260 422.5L269.75 393.25L295.75 403L276.25 341.25M260 360.75V393.25" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A6B"/>
+</g>
+<g id="head-and-body">
+<path id="Vector_7" d="M227.5 224.25C242.667 209.083 248.083 192.833 243.75 175.5L217.75 169L227.5 149.5L250.25 146.25C258.917 131.083 269.75 128.917 282.75 139.75C293.583 146.25 294.667 159.25 286 178.75C279.5 193.917 281.667 209.083 292.5 224.25C305.5 269.75 295.75 331.5 260 364C224.25 331.5 214.5 269.75 227.5 224.25Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A6B"/>
+<path id="Vector_8" d="M253.5 156H263.25M243.75 247C254.583 257.833 265.417 257.833 276.25 247M247 282.75C255.667 293.583 264.333 293.583 273 282.75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A6B"/>
+</g>
+<g id="talons">
+<path id="Vector_9" d="M234 328.25L208 354.25M208 354.25H182M208 354.25L191.75 373.75M208 354.25L214.5 373.75M286 328.25L312 354.25M312 354.25H338M312 354.25L328.25 373.75M312 354.25L305.5 373.75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A6B"/>
+</g>
+</g>
+</g>
+</svg>

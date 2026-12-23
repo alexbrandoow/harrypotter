@@ -1,0 +1,5 @@
+# Originais em alta resolução (o site usa as versões em assets/img)
+assets/originais/
+assets/*.png
+assets/hero-torre-mascara.svg
+.claude/
